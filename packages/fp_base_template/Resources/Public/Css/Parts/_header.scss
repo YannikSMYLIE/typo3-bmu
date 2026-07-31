@@ -1,0 +1,10 @@
+// Fixierter Header + Verhalten beim Scrollen (Marker: data-fp-template)
+
+header#header {
+  z-index: 200;
+}
+
+// Schatten sobald gescrollt wurde (sticky-header.js setzt das Attribut ab 300px)
+[data-fp-template="fixed-header"][data-fp-template-state="scrolled"] {
+  box-shadow: var(--bs-box-shadow-sm);
+}

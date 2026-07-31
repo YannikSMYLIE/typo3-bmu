@@ -1,0 +1,80 @@
+{
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/*"
+    },
+    {
+      "type": "composer",
+      "url": "https://composer.fixpunkt.com/"
+    },
+    {
+      "type": "composer",
+      "url": "https://composer.typo3.org/"
+    }
+  ],
+
+  "name": "fixpunkt/typo3-base",
+  "description" : "<NAME OF DISTRIBUTION> Base Distribution",
+  "license": "GPL-2.0+",
+  "require": {
+    "php": "^8.4",
+    "typo3/cms-core": "^14",
+    "typo3/cms-adminpanel": "*",
+    "typo3/cms-opendocs": "*",
+    "typo3/cms-recycler": "*",
+    "typo3/cms-redirects": "*",
+    "typo3/cms-reports": "*",
+    "typo3/cms-scheduler": "*",
+    "typo3/cms-lowlevel": "*",
+    "typo3/cms-filemetadata": "*",
+    "typo3/cms-form": "*",
+    "typo3/cms-linkvalidator": "*",
+    "typo3/cms-fluid-styled-content": "*",
+
+    "helhum/typo3-console": "^9",
+    "helhum/dotenv-connector": "^3.0",
+
+    "yoast-seo-for-typo3/yoast_seo": "^12",
+    "internetgalerie/ig-slug": "^1",
+    "t3monitor/t3monitoring_client": "^11",
+    "fixpunkt/fp-social": "@dev",
+
+    "fixpunkt/fp-sitemap": "^2",
+    "fixpunkt/fp-favicon": "^1.1",
+    "fixpunkt/fp-base-ckeditor": "^2",
+    "fixpunkt/fp-base-console": "^1",
+    "fixpunkt/backendtools": "^7",
+
+    "fixpunkt/fp-base": "@dev",
+    "fixpunkt/fp-base-template": "@dev"
+  },
+  "require-dev": {
+    "fixpunkt/fp-sitelock": "^3"
+  },
+  "extra": {
+    "typo3/cms": {
+      "cms-package-dir": "{$vendor-dir}/typo3/cms",
+      "web-dir": "public"
+    }
+  },
+  "config": {
+    "secure-http": true,
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true,
+      "helhum/dotenv-connector": true
+    }
+  },
+  "scripts": {
+    "typo3-cms-scripts": [
+      "rm -rf var/cache",
+      "typo3 install:fixfolderstructure",
+      "typo3 database:updateschema",
+      "typo3 cache:flush"
+    ],
+    "post-autoload-dump": [
+      "@typo3-cms-scripts"
+    ]
+  }
+}

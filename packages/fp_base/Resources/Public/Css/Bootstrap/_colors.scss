@@ -1,0 +1,15 @@
+/**
+  You can add custom colors to the theme-colors map.
+  With this, these colors are available as bg-<color>, btn-<color>, text-<color>, ...
+
+  To use them in color selections like in the Container, you also have to add them to the
+  \Fixpunkt\FpBase\EventListener\ColorClassesListener.php
+*/
+$custom-colors: (
+        "kaminrot": #B51D25,
+        "petrol": #006884,
+        "mint": #8BCAAD,
+        "hyazinthe": #773376
+        //...
+);
+$theme-colors: map-merge($theme-colors, $custom-colors);

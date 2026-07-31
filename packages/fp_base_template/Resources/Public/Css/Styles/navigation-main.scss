@@ -1,0 +1,86 @@
+// Struktur der Hauptnavigation (Desktop-Aufklapp-Panels + mobile Navigation)
+
+[data-fp-template="navigation"] {
+  .collapsing, .collapse {
+    // Ebene 1
+    [data-fp-navigation-main-level="1"] ul {
+      overflow-y: auto;
+    }
+    // Ebenen > 1
+    > .list-wrapper ul {
+      overflow-y: auto;
+    }
+  }
+  .collapse {
+    &.show {
+      display: flex;
+    }
+  }
+  .collapsing {
+    overflow: hidden;
+  }
+
+  .closeButton {
+    aspect-ratio: 1;
+    min-width: 2.2em;
+    font-size: 1.5rem;
+  }
+}
+
+#main-navigation-mobile {
+  position: relative;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2000;
+  height: 100vh;
+
+  nav {
+    .linkitem {
+      font-size: 1.2rem;
+      position: relative;
+
+      i {
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+        transform: rotate(0deg);
+      }
+      a[aria-expanded="true"] i {
+        transform: rotate(90deg);
+      }
+    }
+  }
+}
+
+.menuController {
+  min-height: 40px;
+
+  .toggle-nav {
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  i {
+    &[data-action="close"] {
+      display: none;
+    }
+  }
+
+  &:hover {
+    .toggle-nav {
+      border-color: var(--bs-primary);
+    }
+  }
+}
+
+body.mobileNavigationOpen {
+  overflow-y: hidden;
+
+  .menuController {
+    i[data-action="close"] {
+      display: block !important;
+    }
+    i[data-action="open"] {
+      display: none;
+    }
+  }
+}

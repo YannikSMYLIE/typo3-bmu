@@ -1,0 +1,11 @@
+<div role="main">
+    <!--TYPO3SEARCH_start-->
+    <f:for each="{content.main.records}" as="contentElement">
+        <f:cObject
+            typoscriptObjectPath="{contentElement.mainType}"
+            table="{contentElement.mainType}"
+            data="{contentElement}"
+        />
+    </f:for>
+    <!--TYPO3SEARCH_end-->
+</div>

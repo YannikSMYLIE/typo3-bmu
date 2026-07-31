@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<f:layout name="Index"/>
+<f:section name="Body">
+    <div class="d-flex flex-column" id="templateWrapper">
+        <div>
+            <f:render partial="Header" arguments="{_all}"/>
+        </div>
+        <div class="flex-grow-1" id="main-content" data-fp-template="content">
+            <f:render partial="Content" arguments="{_all}"/>
+        </div>
+        <div>
+            <f:render partial="Footer" arguments="{_all}"/>
+        </div>
+    </div>
+</f:section>
+</html>

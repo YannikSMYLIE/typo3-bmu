@@ -1,0 +1,4 @@
+# Legacy-Einbindung (Static-Include über sys_template).
+# Der Standard ist das Set "fixpunkt/fp-social"; das Setup liegt dort und wird
+# hier nur noch importiert.
+@import 'EXT:fp_social/Configuration/Sets/FpSocial/setup.typoscript'

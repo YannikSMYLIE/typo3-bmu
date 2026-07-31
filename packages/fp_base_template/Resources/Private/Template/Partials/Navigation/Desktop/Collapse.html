@@ -1,0 +1,129 @@
+<!-- Aufklapp-Panels der Hauptnavigation (Desktop, Ebenen ab 2) -->
+<div id="accordionCollapseNav" class="flex-grow-1 position-relative d-none d-lg-block"
+     data-fp-template="navigation"
+     data-fp-navigation-hover="{f:if(condition: settings.lib.template.navigation.hoverMode, then: 'true', else: 'false')}">
+    <f:for each="{mainNav}" as="page" iteration="iterator">
+        <f:if condition="{page.hasSubpages}">
+            <div id="main-navigation-desktop-collapse-{page.data.uid}"
+                 data-fp-navigation-hover="{f:if(condition: settings.lib.template.navigation.hoverMode, then: 'true', else: 'false')}"
+                 data-fp-navigation-animation="{f:if(condition: settings.lib.template.navigation.animation, then: 'true', else: 'false')}"
+                 class="collapse position-absolute top-0 bottom-0 w-100 my-n5 flex-column"
+                 data-bs-parent="#accordionCollapseNav"
+                 data-fp-navigation-focusout-close="{f:if(condition: settings.lib.template.navigation.focusoutClose, then: 'true', else: 'false')}"
+                 data-fp-navigation-esc-close="{f:if(condition: settings.lib.template.navigation.escClose, then: 'true', else: 'false')}"
+                 data-fp-source="#main-navigation-desktop-page-{page.data.uid}">
+                <div class="bg-white shadow p-5 my-5 pe-auto d-flex overflow-hidden">
+                    <div class="w-100 d-flex overflow-hidden">
+                        <a href="#main-navigation-desktop-page-{page.data.uid}" data-fp-template="tab-anchor" class="visually-hidden" aria-label="Zum aufrufenden Menüpunkt"></a>
+
+                        <div class="row row-cols-2 gx-5 flex-nowrap flex-grow-1 overflow-hidden">
+                            <f:render section="navLevel" arguments="{page: page, previousPages: mainNav, previousIterator: iteration, maxLevel: '{settings.lib.template.navigation.levels}', level: 1, settings: settings}" />
+                        </div>
+
+                        <div class="ms-2 pe-1 pb-1 d-flex align-items-end justify-content-end">
+                            <a href="#main-navigation-desktop-page-{page.data.uid}" aria-controls="main-navigation-desktop-collapse-{page.data.uid}" aria-label="Menü schließen"
+                               class="closeButton btn btn-outline-primary border-0 d-inline-flex justify-content-center align-items-center btn-sm" data-fp-template="navigation-main-close-button">
+                                <i class="fal fa-fw fa-times" aria-hidden="true"></i>
+                            </a>
+                        </div>
+
+                        <f:if condition="!{iterator.isLast}">
+                            <f:for each="{mainNav}" as="nextPage" iteration="nextIterator">
+                                <f:if condition="{nextIterator.index} == {iterator.index + 1}">
+                                    <a href="#main-navigation-desktop-page-{nextPage.data.uid}" data-fp-template="tab-anchor" class="visually-hidden" aria-label="Zum nächsten Menüpunkt"></a>
+                                </f:if>
+                            </f:for>
+                        </f:if>
+
+                    </div>
+                </div>
+            </div>
+        </f:if>
+    </f:for>
+</div>
+
+<f:section name="navLevel">
+    <div class="col-{12 / maxLevel} list-wrapper d-flex flex-column" data-fp-navigation-main-level="{level}">
+        <div>
+            <f:if condition="{level} > 1">
+                <a href="#main-navigation-desktop-page-{page.data.uid}" data-fp-template="tab-anchor" class="visually-hidden" aria-label="Zum aufrufenden Menüpunkt"></a>
+            </f:if>
+            <f:render section="list" arguments="{page: page, settings: settings}" />
+            <f:if condition="{level} > 1">
+                <f:if condition="!{previousIterator.isLast}">
+                    <f:for each="{previousPages}" as="previousNextPage" iteration="nextIterator">
+                        <f:if condition="{nextIterator.index} == {previousIterator.index + 1}">
+                            <a href="#main-navigation-desktop-page-{previousNextPage.data.uid}" data-fp-template="tab-anchor" class="visually-hidden" aria-label="Zum nächsten Menüpunkt"></a>
+                        </f:if>
+                    </f:for>
+                </f:if>
+            </f:if>
+        </div>
+    </div>
+    <div class="col flex-grow-1 d-flex flex-column">
+        <f:for each="{page.children}" as="subpage" iteration="iteration">
+            <f:if condition="{subpage.hasSubpages}">
+                <div
+                    class="row gx-5 flex-nowrap overflow-hidden collapse {f:if(condition: subpage.active, then: 'show')}"
+                    id="main-navigation-desktop-collapse-{subpage.data.uid}"
+                    data-fp-navigation-hover="{f:if(condition: settings.lib.template.navigation.hoverMode, then: 'true', else: 'false')}"
+                    data-bs-parent="#main-navigation-desktop-collapse-{subpage.data.pid}"
+                    data-fp-navigation-focusout-close="{f:if(condition: settings.lib.template.navigation.focusoutClose, then: 'true', else: 'false')}"
+                    data-fp-navigation-esc-close="{f:if(condition: settings.lib.template.navigation.escClose, then: 'true', else: 'false')}"
+                    data-fp-navigation-animation="{f:if(condition: settings.lib.template.navigation.animation, then: 'true', else: 'false')}"
+                    data-fp-source="#main-navigation-desktop-page-{subpage.data.uid}">
+                    <f:render section="navLevel" arguments="{page: subpage, previousPages: page.children, previousIterator: iteration, maxLevel: '{maxLevel - 1}', level: '{level + 1}', settings: settings}" />
+                </div>
+            </f:if>
+        </f:for>
+    </div>
+</f:section>
+
+<f:section name="list">
+    <ul class="list-unstyled pe-2" aria-labelledby="main-navigation-desktop-page-{page.data.uid}">
+        <f:for each="{page.children}" as="subpage">
+            <li class="w-100 mb-1 {f:if(condition: subpage.active, then: 'active')} d-flex"
+                data-fp-parent="#main-navigation-desktop-collapse-{subpage.data.pid}"
+                data-fp-template="navigation-main-item">
+                <f:if condition="{subpage.hasSubpages}">
+                    <f:then>
+                        <f:if condition="{settings.lib.template.navigation.intermediateNavigable}">
+                            <f:then>
+                                <!-- navigierbar: echter Link + separater Pfeil-Toggle -->
+                                <a href="{subpage.link}" class="text-decoration-none flex-grow-1 py-3" id="main-navigation-desktop-page-{subpage.data.uid}">
+                                    {subpage.title}
+                                </a>
+                                <a href="#" class="text-decoration-none py-3 px-2"
+                                   data-fp-toggle="collapse"
+                                   data-bs-target="#main-navigation-desktop-collapse-{subpage.data.uid}"
+                                   aria-expanded="{f:if(condition: subpage.active, then: 'true', else: 'false')}"
+                                   aria-controls="main-navigation-desktop-collapse-{subpage.data.uid}"
+                                   aria-label="Untermenü von {subpage.title} anzeigen">
+                                    <i class="fal fa-chevron-right" aria-hidden="true"></i>
+                                </a>
+                            </f:then>
+                            <f:else>
+                                <!-- nicht navigierbar: der Menüpunkt selbst öffnet das Untermenü -->
+                                <a href="#" class="text-decoration-none flex-grow-1 py-3 d-flex justify-content-between align-items-center"
+                                   id="main-navigation-desktop-page-{subpage.data.uid}"
+                                   data-fp-toggle="collapse"
+                                   data-bs-target="#main-navigation-desktop-collapse-{subpage.data.uid}"
+                                   aria-expanded="{f:if(condition: subpage.active, then: 'true', else: 'false')}"
+                                   aria-controls="main-navigation-desktop-collapse-{subpage.data.uid}">
+                                    <span>{subpage.title}</span>
+                                    <i class="fal fa-chevron-right" aria-hidden="true"></i>
+                                </a>
+                            </f:else>
+                        </f:if>
+                    </f:then>
+                    <f:else>
+                        <!-- Blattseite: immer ein echter Link -->
+                        <a href="{subpage.link}" class="text-decoration-none flex-grow-1 py-3" id="main-navigation-desktop-page-{subpage.data.uid}">
+                            {subpage.title}
+                        </a>
+                    </f:else>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</f:section>

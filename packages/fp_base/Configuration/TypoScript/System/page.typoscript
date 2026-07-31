@@ -1,0 +1,53 @@
+page = PAGE
+page {
+    includeCSS {
+        main = EXT:fp_base/Resources/Public/Css/main.scss
+        fontawesome = EXT:fp_base/Resources/Public/Yarn/node_modules/@fortawesome/fontawesome-pro/css/all.min.css
+    }
+
+    includeJSFooterlibs {
+        # helpers stellt fpbase_focus() bereit und muss vor den Navigations-Skripten laden
+        helpers = EXT:fp_base_template/Resources/Public/JavaScript/helpers.js
+        jquery = EXT:fp_base/Resources/Public/Yarn/node_modules/jquery/dist/jquery.min.js
+        bootstrap = EXT:fp_base/Resources/Public/Yarn/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js
+        slick = EXT:fp_base/Resources/Public/Yarn/node_modules/slick-carousel/slick/slick.min.js
+    }
+
+    # Navigations-Skripte laden nach den Libs (helpers/bootstrap sind dann verfügbar)
+    includeJSFooter {
+        desktopNavigation = EXT:fp_base_template/Resources/Public/JavaScript/DesktopNavigation.js
+        mobileNavigation = EXT:fp_base_template/Resources/Public/JavaScript/MobileNavigation.js
+        anchorScroll = EXT:fp_base_template/Resources/Public/JavaScript/anchorScroll.js
+        stickyHeader = EXT:fp_base_template/Resources/Public/JavaScript/sticky-header.js
+    }
+
+
+
+    10 = PAGEVIEW
+    10 {
+        paths {
+            100 = EXT:fp_base_template/Resources/Private/Template/
+            200 = EXT:fp_base/Resources/Private/Template/
+        }
+        dataProcessing {
+            # process the page content
+            200 = page-content
+            200.as = content
+
+            # process the files
+            210 = files
+            210 {
+                as = media
+                references.fieldName = media
+                references.table = pages
+            }
+        }
+        variables {
+
+        }
+    }
+
+    meta {
+        viewport = width=device-width, initial-scale=1.0, maximum-scale=1.0
+    }
+}

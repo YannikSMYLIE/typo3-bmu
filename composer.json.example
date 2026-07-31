@@ -1,0 +1,84 @@
+{
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://composer.typo3.org/"
+    },
+    {
+      "type": "composer",
+      "url": "https://composer.fixpunkt.com/"
+    },
+    {
+      "type": "path",
+      "url": "packages/*"
+    }
+  ],
+
+  "name": "fixpunkt/<name-of-project>",
+  "description" : "<NAME OF DISTRIBUTION> Base Distribution",
+  "license": "GPL-2.0+",
+  "require": {
+    "php": "^8.4",
+    "typo3/cms-base-distribution": "^13",
+    "typo3/cms-adminpanel": "*",
+    "typo3/cms-opendocs": "*",
+    "typo3/cms-recycler": "*",
+    "typo3/cms-redirects": "*",
+    "typo3/cms-reports": "*",
+    "typo3/cms-scheduler": "*",
+    "typo3/cms-lowlevel": "*",
+    "typo3/cms-filemetadata": "*",
+    "typo3/cms-form": "*",
+    "typo3/cms-linkvalidator": "*",
+
+    "helhum/typo3-console": "^8.2.1",
+    "helhum/dotenv-connector": "^3.0",
+
+    "t3/min": "^3",
+    "yoast-seo-for-typo3/yoast_seo": "^10",
+    "internetgalerie/ig-slug": "^1",
+    "t3monitor/t3monitoring_client": "^10",
+    "apen/additional_reports": "^3.4.8",
+
+    "fixpunkt/fp-sitemap": "^2",
+    "fixpunkt/fp-favicon": "^1.1",
+    "fixpunkt/fp-base-elements": "^5",
+    "fixpunkt/fp-base-ckeditor": "^1",
+    "fixpunkt/fp-base-utilities": "^1",
+    "fixpunkt/fp-base-console": "^1",
+    "fixpunkt/backendtools": "^6",
+
+    "fixpunkt/fp-base": "@dev",
+  },
+  "require-dev": {
+    "fixpunkt/fp-sitelock": "^2.5"
+  },
+  "extra": {
+    "typo3/cms": {
+      "cms-package-dir": "{$vendor-dir}/typo3/cms",
+      "web-dir": "public"
+    }
+  },
+  "config": {
+    "secure-http": true,
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true,
+      "helhum/dotenv-connector": true
+    },
+    "platform": {
+      "php": "8.3"
+    }
+  },
+  "scripts": {
+    "typo3-cms-scripts": [
+      "rm -rf var/cache",
+      "typo3 install:fixfolderstructure",
+      "typo3 database:updateschema",
+      "typo3 cache:flush"
+    ],
+    "post-autoload-dump": [
+      "@typo3-cms-scripts"
+    ]
+  }
+}

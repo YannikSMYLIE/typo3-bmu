@@ -1,0 +1,49 @@
+<!-- Erste Ebene der Hauptnavigation (Desktop) -->
+<nav id="mainNav" class="position-relative d-lg-block d-none w-100" aria-label="Hauptnavigation">
+    <ul class="list-inline m-0 py-2 mx-n2 text-end">
+        <f:for each="{mainNav}" as="page">
+            <li class="list-inline-item mx-2{f:if(condition: page.hasSubpages, then: ' hasSubpages')}{f:if(condition: page.active, then: ' active')}{f:if(condition: page.current, then: ' current')}"
+                data-fp-parent="#accordionCollapseNav"
+                data-fp-template="navigation-main-item"
+                {f:if(condition: '{page.current}', then: 'aria-current="page"')}>
+                <f:if condition="{page.hasSubpages}">
+                    <f:then>
+                        <f:if condition="{settings.lib.template.navigation.intermediateNavigable}">
+                            <f:then>
+                                <!-- navigierbar: echter Link + separater Pfeil-Toggle -->
+                                <a href="{page.link}" class="text-decoration-none d-inline-block py-1 px-3" id="main-navigation-desktop-page-{page.data.uid}">
+                                    {page.title}
+                                </a>
+                                <a href="#" class="text-decoration-none d-inline-block py-1 px-2 ms-n3"
+                                   data-fp-toggle="collapse"
+                                   data-bs-target="#main-navigation-desktop-collapse-{page.data.uid}"
+                                   aria-expanded="false"
+                                   aria-controls="main-navigation-desktop-collapse-{page.data.uid}"
+                                   aria-label="Untermenü von {page.title} anzeigen">
+                                    <i class="fal fa-chevron-down" aria-hidden="true"></i>
+                                </a>
+                            </f:then>
+                            <f:else>
+                                <!-- nicht navigierbar: der Menüpunkt selbst öffnet das Untermenü -->
+                                <a href="#" class="text-decoration-none d-inline-block py-1 px-3"
+                                   id="main-navigation-desktop-page-{page.data.uid}"
+                                   data-fp-toggle="collapse"
+                                   data-bs-target="#main-navigation-desktop-collapse-{page.data.uid}"
+                                   aria-expanded="false"
+                                   aria-controls="main-navigation-desktop-collapse-{page.data.uid}">
+                                    {page.title} <i class="fal fa-chevron-down" aria-hidden="true"></i>
+                                </a>
+                            </f:else>
+                        </f:if>
+                    </f:then>
+                    <f:else>
+                        <!-- Blattseite: immer ein echter Link -->
+                        <a href="{page.link}" class="text-decoration-none d-inline-block py-1 px-3" id="main-navigation-desktop-page-{page.data.uid}">
+                            {page.title}
+                        </a>
+                    </f:else>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</nav>

@@ -1,0 +1,25 @@
+/**
+   DO NOT PUT ANY STYLES INSIDE THIS FILE!
+   This file only loads the respective scss files, that contain the styling.
+   Use many files, that describe its content instead of one big file where nobody knows whats going on.
+   Read the README.md in the subfolders Overrides, Parts, Styles and Bootstrap!
+*/
+
+//node_modules
+@import "../Yarn/node_modules/slick-carousel/slick/slick";
+
+// bootstrap
+@import "Bootstrap/bootstrap";
+
+// default templates from fp-base-template
+@import "fp-base-template";
+
+// Parts
+@import "Overrides/fp-base-elements-container";
+
+// Styles
+@import "Parts/Footer";
+
+// Overrides
+@import "Styles/list";
+

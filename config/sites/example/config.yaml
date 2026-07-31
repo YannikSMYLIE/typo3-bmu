@@ -1,0 +1,26 @@
+base: '%env(BASE_DOMAIN)%/'
+errorHandling:
+  -
+    errorCode: '404'
+    errorHandler: Page
+    errorContentSource: '%env(ERROR_NOT_FOUND_PAGE)%'
+languages:
+  -
+    title: Deutsch
+    enabled: true
+    languageId: 0
+    base: /
+    locale: de_DE
+    navigationTitle: Deutsch
+    flag: de
+    websiteTitle: 'Example Website'
+rootPageId: 1
+sitelock_disabled: false
+sitelock_lock_all_contexts: false
+sitelock_password: '%env(SITELOCK_PASSWORD)%'
+dependencies:
+  - fixpunkt/fp-base
+imports:
+  - { resource: "EXT:fp_sitemap/Configuration/Routes/Default.yaml" }
+  - { resource: "EXT:fp_favicon/Configuration/Routes/Default.yaml" }
+  - { resource: "EXT:fp_base_template/Configuration/Routes/Default.yaml" }

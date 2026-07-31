@@ -1,0 +1,17 @@
+# Weiterführende Links (tt_content.links) für alle Inhaltselemente:
+# Das Footer-Partial von fluid_styled_content wird überschrieben und rendert
+# die Link-Liste. Projekte können ab Index 200 eigene Partials darüber legen.
+lib.contentElement {
+    partialRootPaths {
+        150 = EXT:fp_base_template/Resources/Private/Extensions/Fluid/Partials/
+    }
+
+    dataProcessing {
+        1704196177 = Fixpunkt\FpBaseUtilities\DataProcessing\ObjectRelationProcessor
+        1704196177 {
+            field = links
+            targetModel = Fixpunkt\FpBaseTemplate\Domain\Model\Link
+            sortBy = sorting
+        }
+    }
+}

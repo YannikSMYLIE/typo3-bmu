@@ -1,0 +1,10 @@
+/**
+ Remove things from here, if you do not want to use fp-base-template default templating
+*/
+
+// Hauptnavigation (generische Partials liegen in fp_base_template)
+@import "EXT:fp_base_template/Resources/Public/Css/Parts/header";
+@import "EXT:fp_base_template/Resources/Public/Css/Styles/navigation-main";
+
+// Weiterführende Links an Inhaltselementen
+@import "EXT:fp_base_template/Resources/Public/Css/Parts/link-list";

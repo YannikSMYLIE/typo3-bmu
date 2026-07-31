@@ -1,0 +1,41 @@
+categories:
+  fpBaseNavigation:
+    label: 'Navigation'
+
+settings:
+  lib.template.navigation.hoverMode:
+    label: 'Untermenü per Mouseover öffnen'
+    description: 'Aktiviert öffnet Untermenüs beim Überfahren mit der Maus (Zwischenebenen navigierbar). Deaktiviert öffnet sie per Klick.'
+    type: bool
+    default: true
+    category: fpBaseNavigation
+  lib.template.navigation.intermediateNavigable:
+    label: 'Zwischenebenen navigierbar'
+    description: 'Aktiviert sind Menüpunkte mit Unterpunkten anklickbare Links (zusätzlicher Pfeil öffnet das Untermenü). Deaktiviert öffnet ein Klick auf den Menüpunkt nur das Untermenü.'
+    type: bool
+    default: true
+    category: fpBaseNavigation
+  lib.template.navigation.animation:
+    label: 'Animation'
+    description: 'Öffnen und Schließen der Untermenüs animieren.'
+    type: bool
+    default: true
+    category: fpBaseNavigation
+  lib.template.navigation.escClose:
+    label: 'Schließen mit ESC'
+    description: 'Untermenü per Escape-Taste schließen.'
+    type: bool
+    default: true
+    category: fpBaseNavigation
+  lib.template.navigation.focusoutClose:
+    label: 'Schließen bei Fokusverlust'
+    description: 'Untermenü schließen, wenn der Tastaturfokus es verlässt.'
+    type: bool
+    default: true
+    category: fpBaseNavigation
+  lib.template.navigation.levels:
+    label: 'Menüebenen'
+    description: 'Anzahl der im Hauptmenü aufbereiteten Ebenen.'
+    type: int
+    default: 3
+    category: fpBaseNavigation

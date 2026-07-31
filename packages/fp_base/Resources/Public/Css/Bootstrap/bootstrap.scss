@@ -1,0 +1,21 @@
+/**
+  In general, you never have to change anything here.
+  Define all bootstrap variables in _variables.scss.
+  Define all template colors which are not from bootstrap in _colors.scss.
+*/
+
+@import "../../Yarn/node_modules/bootstrap/scss/mixins/banner";
+@import "../../Yarn/node_modules/bootstrap/scss/functions";
+
+// import variables, first ours then set default via bootstrap
+@import "variables";
+@import "../../Yarn/node_modules/bootstrap/scss/variables";
+
+// define own colors in _colors.scss
+@import "colors";
+
+// add mixins if you have any
+@import "mixins";
+
+// load rest of bootstrap core
+@import "../../Yarn/node_modules/bootstrap/scss/bootstrap";

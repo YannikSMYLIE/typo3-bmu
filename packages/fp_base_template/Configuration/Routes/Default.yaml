@@ -1,0 +1,9 @@
+# You can simply include this Route in your site configuration:
+# imports:
+#   - { resource: "EXT:fp_base_template/Configuration/Routes/Default.yaml" }
+
+routeEnhancers:
+  FpBaseRobots:
+    type: PageType
+    map:
+      robots.txt: 1717574065

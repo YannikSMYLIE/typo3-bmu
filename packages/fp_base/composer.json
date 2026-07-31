@@ -1,0 +1,29 @@
+{
+  "name": "fixpunkt/fp-base",
+  "type": "typo3-cms-extension",
+  "description": "Website-Basis",
+  "authors": [
+    {
+      "name": "Yannik Böregener",
+      "role": "Developer",
+      "email": "y.boergener@fixpunkt.com"
+    }
+  ],
+  "require": {
+    "typo3/cms-core": "^14",
+    "wapplersystems/ws-scss": "^14",
+    "fixpunkt/fp-base-template": "@dev",
+    "fixpunkt/fp-base-elements": "^7",
+    "fixpunkt/fp-base-utilities": "^3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Fixpunkt\\FpBase\\": "Classes"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "fp_base"
+    }
+  }
+}

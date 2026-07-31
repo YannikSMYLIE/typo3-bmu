@@ -1,0 +1,12 @@
+@import 'EXT:fp_base/Configuration/TypoScript/System'
+@import 'EXT:fp_base/Configuration/TypoScript/Extensions'
+
+# robots.txt-PAGE liegt in der geteilten Extension fp_base_template
+@import 'EXT:fp_base_template/Configuration/TypoScript/robots.typoscript'
+
+# Weiterführende Links an Inhaltselementen (tt_content.links)
+@import 'EXT:fp_base_template/Configuration/TypoScript/links.typoscript'
+
+# Extensions ohne eigenes Set (vormals Static-Includes im Root-Template)
+@import 'EXT:min/Configuration/TypoScript/setup.typoscript'
+@import 'EXT:backendtools/Configuration/TypoScript/setup.typoscript'

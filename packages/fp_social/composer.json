@@ -1,0 +1,46 @@
+{
+  "name": "fixpunkt/fp-social",
+  "type": "typo3-cms-extension",
+  "description": "Social Wall",
+	"license": "GPL-2.0-or-later",
+  "authors": [
+	  {
+		  "name": "fixpunkt für digitales GmbH",
+		  "email": "office@fixpunkt.com",
+		  "homepage": "https://fixpunkt.com",
+		  "role": "Company"
+	  },
+    {
+      "name": "Yannik Börgener",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": "^8.4",
+    "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
+    "typo3/cms-backend": "*",
+    "typo3/cms-extbase": "*",
+    "typo3/cms-fluid": "*",
+    "typo3/cms-install": "*",
+
+	"fixpunkt/fp-social-bridge": "^1.3",
+
+    "ext-json": "*",
+    "ext-curl": "*",
+    "ext-pdo": "*",
+
+  	"league/uri": "^7.0",
+    "league/uri-components": "^7.0",
+    "chefkoch/morphoji": "^1.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Fixpunkt\\FpSocial\\": "Classes"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "fp_social"
+    }
+  }
+}

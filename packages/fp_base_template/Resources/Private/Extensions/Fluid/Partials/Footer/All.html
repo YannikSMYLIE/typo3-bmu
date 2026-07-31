@@ -1,0 +1,53 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:if condition="{data.links -> f:count()}">
+    <div class="mt-4">
+        <ol class="list-inline link-list {data.links_orientation}">
+            <f:for each="{data.links}" as="link">
+                <li class="list-inline-item me-2">
+                    <f:switch expression="{link.buttonClass}">
+                        <f:case value="1">
+                            <f:alias map="{link: link, buttonClass: 'btn btn-primary'}">
+                                <f:render section="link" arguments="{_all}" />
+                            </f:alias>
+                        </f:case>
+                        <f:case value="2">
+                            <f:alias map="{link: link, buttonClass: 'btn btn-outline-primary'}">
+                                <f:render section="link" arguments="{_all}" />
+                            </f:alias>
+                        </f:case>
+                        <f:case value="3">
+                            <f:alias map="{link: link, buttonClass: 'btn btn-secondary'}">
+                                <f:render section="link" arguments="{_all}" />
+                            </f:alias>
+                        </f:case>
+                        <f:defaultCase>
+                            <f:alias map="{link: link}">
+                                <f:render section="link" arguments="{_all}" />
+                            </f:alias>
+                        </f:defaultCase>
+                    </f:switch>
+                </li>
+            </f:for>
+        </ol>
+    </div>
+</f:if>
+
+<f:comment>Default-Verhalten von fluid_styled_content beibehalten</f:comment>
+<f:if condition="{data.linkToTop}">
+    <p>
+        <a href="#top"><f:translate key="toTop" extensionName="fluid_styled_content" /></a>
+    </p>
+</f:if>
+
+<f:section name="link">
+    <f:if condition="{link.link}">
+        <f:link.typolink parameter="{link.link}" class="{buttonClass} fw-bold">
+            {link.buttonText}
+        </f:link.typolink>
+    </f:if>
+</f:section>
+
+</html>

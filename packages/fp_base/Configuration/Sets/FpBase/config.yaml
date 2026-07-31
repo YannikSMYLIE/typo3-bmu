@@ -1,0 +1,8 @@
+name: fixpunkt/fp-base
+label: 'FP Base'
+dependencies:
+  - typo3/fluid-styled-content
+  - typo3/fluid-styled-content-css
+  - typo3/seo-sitemap
+  - typo3/form
+  - fixpunkt/fp-social

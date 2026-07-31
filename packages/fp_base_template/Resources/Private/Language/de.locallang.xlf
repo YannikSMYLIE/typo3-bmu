@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-07-28T00:00:00Z" product-name="fp_base_template">
+		<header/>
+		<body>
+
+			<!-- Links -->
+			<trans-unit id="tt_content.palettes.links">
+				<source>Related links</source>
+				<target>Weiterführende Links</target>
+			</trans-unit>
+			<trans-unit id="tt_content.links">
+				<source>Links</source>
+				<target>Links</target>
+			</trans-unit>
+			<trans-unit id="tt_content.links_orientation">
+				<source>orientation</source>
+				<target>Ausrichtung</target>
+			</trans-unit>
+
+			<!-- Link -->
+			<trans-unit id="tx_fpbasetemplate_domain_model_link">
+				<source>Link</source>
+				<target>Link</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.palette.relations.label">
+				<source>Linked element</source>
+				<target>Verknüpftes Element</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.content_element">
+				<source>Content element</source>
+				<target>Inhaltselement</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.link">
+				<source>Target</source>
+				<target>Ziel</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.button_text">
+				<source>Buttontext</source>
+				<target>Buttontext</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.button_class">
+				<source>Button Type</source>
+				<target>Button Typ</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.button_class.0">
+				<source>Text link</source>
+				<target>Textlink</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.button_class.1">
+				<source>Button (primary)</source>
+				<target>Button (primär)</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.button_class.2">
+				<source>Button (primary, outline)</source>
+				<target>Button (primär, nur Rand)</target>
+			</trans-unit>
+			<trans-unit id="tx_fpbasetemplate_domain_model_link.button_class.3">
+				<source>Button (secondary)</source>
+				<target>Button (sekundär)</target>
+			</trans-unit>
+
+		</body>
+	</file>
+</xliff>

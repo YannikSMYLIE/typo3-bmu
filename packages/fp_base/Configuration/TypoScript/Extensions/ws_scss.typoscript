@@ -1,0 +1,7 @@
+plugin.tx_wsscss.variables {
+    assetPath = USER
+    assetPath {
+        userFunc = Fixpunkt\FpBaseUtilities\Resolver\AssetPath->resolve
+        extensionName = fp_base
+    }
+}

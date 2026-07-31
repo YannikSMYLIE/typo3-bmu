@@ -1,0 +1,9 @@
+.list-inline.link-list {
+  $margin: 3px;
+
+  margin: -$margin 0;
+
+  .list-inline-item {
+    margin: $margin 0;
+  }
+}

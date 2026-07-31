@@ -1,0 +1,3 @@
+# Constants von Extensions ohne eigenes Set (vormals Static-Includes im Root-Template).
+# backendtools' Setup referenziert diese Constants (Template-/Partial-/Layout-Pfade).
+@import 'EXT:backendtools/Configuration/TypoScript/constants.typoscript'

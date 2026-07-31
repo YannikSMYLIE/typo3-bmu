@@ -1,0 +1,11 @@
+lib.contentElement {
+    templateRootPaths {
+        200 = EXT:fp_base/Resources/Private/Extensions/Fluid/Templates/
+    }
+    partialRootPaths {
+        200 = EXT:fp_base/Resources/Private/Extensions/Fluid/Partials/
+    }
+    layoutRootPaths {
+        200 = EXT:fp_base/Resources/Private/Extensions/Fluid/Layouts/
+    }
+}

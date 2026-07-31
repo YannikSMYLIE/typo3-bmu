@@ -1,0 +1,28 @@
+robots_page = PAGE
+robots_page {
+    typeNum = 1717574065
+    config {
+        additionalHeaders {
+            10 {
+                header = Content-Type: text/plain
+                replace = 1
+            }
+        }
+        disableAllHeaderCode = 1
+    }
+
+    10 = TEXT
+    10.value (
+User-Agent: *
+Allow: /
+
+# Disable non speaking urls
+Disallow: /*?id=*
+
+# Disable cHash pages
+Disallow: /*cHash=*
+
+# Disable filter pages
+Disallow: *tx_solr*
+    )
+}

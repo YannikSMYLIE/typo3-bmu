@@ -1,0 +1,9 @@
+page.10.dataProcessing {
+    # let menus always be in index from 100 - 199
+    # Main Menu
+    100 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+    100 {
+        as = mainNav
+        levels = {$lib.template.navigation.levels}
+    }
+}
